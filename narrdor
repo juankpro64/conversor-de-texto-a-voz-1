@@ -1,0 +1,37 @@
+import pyttsx3
+while True:
+    print("Bienvenido al conversor de texto a voz.")
+    velocidad = int(input("Ingrese la velocidad de la voz (por defecto 150): ") or 150)
+    volumen = float(input("Ingrese el volumen de la voz (0.0 a 1.0, por defecto 1.0): ") or 1.0)
+    engine = pyttsx3.init()
+    voces = engine.getProperty('voices')
+    for index, voz in enumerate(voces):
+        print(f"Voz {index}: {voz.name} - {voz.languages}")
+    x = int(input("Seleccione la voz segun  la cantidad y el numero de las que tenga tu dispositivo (por defecto 0): ")or 0)  
+    texto = input("Ingrese el texto a convertir en voz: ")  
+    if velocidad <= 0:
+        velocidad = 150
+        print("Velocidad no válida. Se ha establecido la velocidad por defecto (150).")
+    elif velocidad > 200:
+        velocidad = 150
+        print("Velocidad no válida. Se ha establecido la velocidad máxima (150).")
+    elif volumen < 0.0 or volumen > 1.0:
+        volumen = 1.0
+        print("Volumen no válido. Se ha establecido el volumen por defecto (1.0).")
+    elif x < 0:
+        x = 0
+        print("Índice de voz no válido. Se ha establecido la voz por defecto (0).")
+    elif x >= len(voces):
+        x = len(voces) - 1
+        print(f"Índice de voz no válido. Se ha establecido la voz por defecto ({x}).")
+    engine = pyttsx3.init()
+    engine.setProperty('rate', velocidad)  # Set the speed of speech
+    engine.setProperty('volume', volumen)  # Set the volume (0.0 to 1.0)
+    voces = engine.getProperty('voices')
+    engine.setProperty('voice', voces[x].id)  # Change index to select different voice
+    engine.say(texto)
+    engine.runAndWait()
+    engine.stop()  # Stop the speech engine
+    if otra_vez := input("¿Quieres convertir otro texto en voz? (si/no): ").lower() == "no":
+        # Reiniciar el proceso
+        break
